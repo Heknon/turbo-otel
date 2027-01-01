@@ -1,0 +1,15 @@
+name: Something is wrong
+description: Different spans, a crash, or no speedup
+body:
+  - type: textarea
+    attributes: { label: What happened, description: "What you expected, and what you got" }
+    validations: { required: true }
+  - type: dropdown
+    attributes: { label: "Does it also happen with TURBO_OTEL=off?", options: ["No", "Yes", "Not tried"] }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "Output of print(turbo_otel.status())", render: text }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "pip list | grep -i opentelemetry, Python version, OS", render: text }
+    validations: { required: true }

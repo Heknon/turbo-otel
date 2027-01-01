@@ -1,0 +1,47 @@
+name: Nightly
+on:
+  schedule: [{ cron: "23 2 * * *" }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  all-versions:
+    name: Every OpenTelemetry release
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: { contents: read, issues: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      - run: python3 tests/matrix.py tests/matrix-result.json --jobs 4
+      - name: Add newly passing releases to the tested list
+        id: update
+        run: |
+          python3 tests/update_tested.py tests/matrix-result.json
+          git diff src pyproject.toml > new-versions.patch
+          if [ -s new-versions.patch ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with: { name: matrix, path: "tests/matrix-result.json\nnew-versions.patch" }
+      - name: Open an issue when a new OpenTelemetry release passed
+        if: steps.update.outputs.changed == 'true'
+        env: { GH_TOKEN: "${{ github.token }}", RUN: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" }
+        run: |
+          T="A new OpenTelemetry release passed every test: add it to the tested list"
+          [ -n "$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "$T in:title" --json number -q '.[].number')" ] && exit 0
+          { echo "Apply \`new-versions.patch\` from the artifact of $RUN (\`git apply new-versions.patch\`), then release a patch version."; echo; echo '```diff'; cat new-versions.patch; echo '```'; } > body.md
+          gh issue create -R "$GITHUB_REPOSITORY" -t "$T" -F body.md
+  unreleased:
+    name: OpenTelemetry main branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      - run: git clone -q --depth 1 https://github.com/open-telemetry/opentelemetry-python /tmp/otel
+      - run: |
+          uv venv -q -p 3.13 v
+          uv pip install -q -p v/bin/python /tmp/otel/opentelemetry-{api,semantic-conventions,sdk,proto} /tmp/otel/exporter/opentelemetry-exporter-otlp-proto-{common,http,grpc} wrapt packaging
+          uv pip install -q -p v/bin/python --no-deps opentelemetry-instrumentation opentelemetry-instrumentation-logging
+          for t in differential edge; do PYTHONPATH=src PYTHONWARNINGS=ignore v/bin/python tests/$t.py; done

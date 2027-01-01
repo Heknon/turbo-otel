@@ -1,0 +1,1286 @@
+[
+ {
+  "sdk": "1.0.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.0.0 is not on the tested list"
+  },
+  "secs": 1
+ },
+ {
+  "sdk": "1.1.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.1.0 is not on the tested list"
+  },
+  "secs": 1
+ },
+ {
+  "sdk": "1.2.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.2.0 is not on the tested list"
+  },
+  "secs": 0
+ },
+ {
+  "sdk": "1.3.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.3.0 is not on the tested list"
+  },
+  "secs": 0
+ },
+ {
+  "sdk": "1.4.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.4.0 is not on the tested list"
+  },
+  "secs": 1
+ },
+ {
+  "sdk": "1.4.1",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.4.1 is not on the tested list"
+  },
+  "secs": 0
+ },
+ {
+  "sdk": "1.5.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.5.0 is not on the tested list"
+  },
+  "secs": 1
+ },
+ {
+  "sdk": "1.6.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.6.0 is not on the tested list"
+  },
+  "secs": 1
+ },
+ {
+  "sdk": "1.6.1",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.6.1 is not on the tested list"
+  },
+  "secs": 0
+ },
+ {
+  "sdk": "1.6.2",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.6.2 is not on the tested list"
+  },
+  "secs": 0
+ },
+ {
+  "sdk": "1.7.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.7.0 is not on the tested list"
+  },
+  "secs": 0
+ },
+ {
+  "sdk": "1.7.1",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.7.1 is not on the tested list"
+  },
+  "secs": 0
+ },
+ {
+  "sdk": "1.8.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.8.0 is not on the tested list"
+  },
+  "secs": 0
+ },
+ {
+  "sdk": "1.9.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.9.0 is not on the tested list"
+  },
+  "secs": 1
+ },
+ {
+  "sdk": "1.9.1",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.9.1 is not on the tested list"
+  },
+  "secs": 0
+ },
+ {
+  "sdk": "1.10.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.10.0 is not on the tested list"
+  },
+  "secs": 1
+ },
+ {
+  "sdk": "1.11.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.11.0 is not on the tested list"
+  },
+  "secs": 1
+ },
+ {
+  "sdk": "1.11.1",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.11.1 is not on the tested list"
+  },
+  "secs": 0
+ },
+ {
+  "sdk": "1.12.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.12.0 is not on the tested list"
+  },
+  "secs": 0
+ },
+ {
+  "sdk": "1.13.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.13.0 is not on the tested list"
+  },
+  "secs": 0
+ },
+ {
+  "sdk": "1.14.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.14.0 is not on the tested list"
+  },
+  "secs": 0
+ },
+ {
+  "sdk": "1.15.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.15.0 is not on the tested list"
+  },
+  "secs": 0
+ },
+ {
+  "sdk": "1.16.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.16.0 is not on the tested list"
+  },
+  "secs": 0
+ },
+ {
+  "sdk": "1.17.0",
+  "py": "3.10",
+  "result": "falls back",
+  "detail": {
+   "fallback": "OK | declined: opentelemetry-sdk 1.17.0 is not on the tested list"
+  },
+  "secs": 0
+ },
+ {
+  "sdk": "1.18.0",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.18.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 606 ms"
+  },
+  "secs": 67
+ },
+ {
+  "sdk": "1.18.0",
+  "py": "3.9",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.18.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 572 ms"
+  },
+  "secs": 66
+ },
+ {
+  "sdk": "1.19.0",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.19.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 684 ms"
+  },
+  "secs": 68
+ },
+ {
+  "sdk": "1.19.0",
+  "py": "3.10",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.19.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 865 ms"
+  },
+  "secs": 67
+ },
+ {
+  "sdk": "1.20.0",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.20.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 583 ms"
+  },
+  "secs": 62
+ },
+ {
+  "sdk": "1.20.0",
+  "py": "3.11",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.20.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 490 ms"
+  },
+  "secs": 55
+ },
+ {
+  "sdk": "1.21.0",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.21.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 567 ms"
+  },
+  "secs": 61
+ },
+ {
+  "sdk": "1.21.0",
+  "py": "3.12",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.21.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 510 ms"
+  },
+  "secs": 55
+ },
+ {
+  "sdk": "1.22.0",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.22.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 529 ms"
+  },
+  "secs": 55
+ },
+ {
+  "sdk": "1.22.0",
+  "py": "3.9",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.22.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 475 ms"
+  },
+  "secs": 55
+ },
+ {
+  "sdk": "1.23.0",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.23.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 540 ms"
+  },
+  "secs": 54
+ },
+ {
+  "sdk": "1.23.0",
+  "py": "3.10",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.23.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 525 ms"
+  },
+  "secs": 53
+ },
+ {
+  "sdk": "1.24.0",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.24.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 548 ms"
+  },
+  "secs": 57
+ },
+ {
+  "sdk": "1.24.0",
+  "py": "3.9",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.24.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 661 ms"
+  },
+  "secs": 54
+ },
+ {
+  "sdk": "1.24.0",
+  "py": "3.10",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.24.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 549 ms"
+  },
+  "secs": 63
+ },
+ {
+  "sdk": "1.24.0",
+  "py": "3.11",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.24.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 586 ms"
+  },
+  "secs": 53
+ },
+ {
+  "sdk": "1.24.0",
+  "py": "3.12",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.24.0 is not on the tested list",
+   "selfcheck": "OK | 13/13 planted faults noticed, check took 516 ms"
+  },
+  "secs": 57
+ },
+ {
+  "sdk": "1.25.0",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.25.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 530 ms"
+  },
+  "secs": 63
+ },
+ {
+  "sdk": "1.25.0",
+  "py": "3.12",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.25.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 476 ms"
+  },
+  "secs": 51
+ },
+ {
+  "sdk": "1.26.0",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.26.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 536 ms"
+  },
+  "secs": 58
+ },
+ {
+  "sdk": "1.26.0",
+  "py": "3.9",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.26.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 580 ms"
+  },
+  "secs": 55
+ },
+ {
+  "sdk": "1.27.0",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.27.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 670 ms"
+  },
+  "secs": 57
+ },
+ {
+  "sdk": "1.27.0",
+  "py": "3.12",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.27.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 493 ms"
+  },
+  "secs": 50
+ },
+ {
+  "sdk": "1.28.0",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.28.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 543 ms"
+  },
+  "secs": 56
+ },
+ {
+  "sdk": "1.28.0",
+  "py": "3.13",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.28.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 361 ms"
+  },
+  "secs": 47
+ },
+ {
+  "sdk": "1.28.1",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.28.1 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 544 ms"
+  },
+  "secs": 55
+ },
+ {
+  "sdk": "1.28.1",
+  "py": "3.14",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.28.1 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 361 ms"
+  },
+  "secs": 47
+ },
+ {
+  "sdk": "1.28.2",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.28.2 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 534 ms"
+  },
+  "secs": 52
+ },
+ {
+  "sdk": "1.28.2",
+  "py": "3.9",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.28.2 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 497 ms"
+  },
+  "secs": 54
+ },
+ {
+  "sdk": "1.29.0",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.29.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 561 ms"
+  },
+  "secs": 54
+ },
+ {
+  "sdk": "1.29.0",
+  "py": "3.10",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.29.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 589 ms"
+  },
+  "secs": 58
+ },
+ {
+  "sdk": "1.30.0",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.30.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 576 ms"
+  },
+  "secs": 55
+ },
+ {
+  "sdk": "1.30.0",
+  "py": "3.9",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.30.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 513 ms"
+  },
+  "secs": 55
+ },
+ {
+  "sdk": "1.30.0",
+  "py": "3.10",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.30.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 515 ms"
+  },
+  "secs": 52
+ },
+ {
+  "sdk": "1.30.0",
+  "py": "3.11",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.30.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 445 ms"
+  },
+  "secs": 48
+ },
+ {
+  "sdk": "1.30.0",
+  "py": "3.12",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.30.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 458 ms"
+  },
+  "secs": 46
+ },
+ {
+  "sdk": "1.30.0",
+  "py": "3.13",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.30.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 342 ms"
+  },
+  "secs": 45
+ },
+ {
+  "sdk": "1.30.0",
+  "py": "3.14",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.30.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 351 ms"
+  },
+  "secs": 43
+ },
+ {
+  "sdk": "1.31.0",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.31.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 575 ms"
+  },
+  "secs": 55
+ },
+ {
+  "sdk": "1.31.0",
+  "py": "3.12",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.31.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 495 ms"
+  },
+  "secs": 49
+ },
+ {
+  "sdk": "1.31.1",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.31.1 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 558 ms"
+  },
+  "secs": 54
+ },
+ {
+  "sdk": "1.31.1",
+  "py": "3.13",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.31.1 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 354 ms"
+  },
+  "secs": 45
+ },
+ {
+  "sdk": "1.32.0",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.32.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 524 ms"
+  },
+  "secs": 53
+ },
+ {
+  "sdk": "1.32.0",
+  "py": "3.14",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.32.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 338 ms"
+  },
+  "secs": 44
+ },
+ {
+  "sdk": "1.32.1",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.32.1 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 525 ms"
+  },
+  "secs": 50
+ },
+ {
+  "sdk": "1.32.1",
+  "py": "3.9",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.32.1 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 511 ms"
+  },
+  "secs": 52
+ },
+ {
+  "sdk": "1.33.0",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.33.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 515 ms"
+  },
+  "secs": 51
+ },
+ {
+  "sdk": "1.33.0",
+  "py": "3.10",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.33.0 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 528 ms"
+  },
+  "secs": 52
+ },
+ {
+  "sdk": "1.33.1",
+  "py": "3.8",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.33.1 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 520 ms"
+  },
+  "secs": 50
+ },
+ {
+  "sdk": "1.33.1",
+  "py": "3.11",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.33.1 is not on the tested list",
+   "selfcheck": "OK | 14/14 planted faults noticed, check took 459 ms"
+  },
+  "secs": 45
+ },
+ {
+  "sdk": "1.34.0",
+  "py": "3.12",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.34.0 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 464 ms"
+  },
+  "secs": 43
+ },
+ {
+  "sdk": "1.34.1",
+  "py": "3.13",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.34.1 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 344 ms"
+  },
+  "secs": 42
+ },
+ {
+  "sdk": "1.35.0",
+  "py": "3.14",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.35.0 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 340 ms"
+  },
+  "secs": 41
+ },
+ {
+  "sdk": "1.36.0",
+  "py": "3.9",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.36.0 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 554 ms"
+  },
+  "secs": 49
+ },
+ {
+  "sdk": "1.37.0",
+  "py": "3.10",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.37.0 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 523 ms"
+  },
+  "secs": 50
+ },
+ {
+  "sdk": "1.38.0",
+  "py": "3.9",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.38.0 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 504 ms"
+  },
+  "secs": 49
+ },
+ {
+  "sdk": "1.38.0",
+  "py": "3.10",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.38.0 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 505 ms"
+  },
+  "secs": 48
+ },
+ {
+  "sdk": "1.38.0",
+  "py": "3.11",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.38.0 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 509 ms"
+  },
+  "secs": 45
+ },
+ {
+  "sdk": "1.38.0",
+  "py": "3.12",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.38.0 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 459 ms"
+  },
+  "secs": 44
+ },
+ {
+  "sdk": "1.38.0",
+  "py": "3.13",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.38.0 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 340 ms"
+  },
+  "secs": 42
+ },
+ {
+  "sdk": "1.38.0",
+  "py": "3.14",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.38.0 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 348 ms"
+  },
+  "secs": 40
+ },
+ {
+  "sdk": "1.39.0",
+  "py": "3.12",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.39.0 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 506 ms"
+  },
+  "secs": 44
+ },
+ {
+  "sdk": "1.39.1",
+  "py": "3.13",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.39.1 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 412 ms"
+  },
+  "secs": 41
+ },
+ {
+  "sdk": "1.40.0",
+  "py": "3.13",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.40.0 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 393 ms"
+  },
+  "secs": 44
+ },
+ {
+  "sdk": "1.41.0",
+  "py": "3.14",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.41.0 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 370 ms"
+  },
+  "secs": 45
+ },
+ {
+  "sdk": "1.41.1",
+  "py": "3.10",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.41.1 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 559 ms"
+  },
+  "secs": 56
+ },
+ {
+  "sdk": "1.42.0",
+  "py": "3.11",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.42.0 is not on the tested list",
+   "selfcheck": "OK | 15/15 planted faults noticed, check took 474 ms"
+  },
+  "secs": 46
+ },
+ {
+  "sdk": "1.42.1",
+  "py": "3.12",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.42.1 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 486 ms"
+  },
+  "secs": 47
+ },
+ {
+  "sdk": "1.43.0",
+  "py": "3.13",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.43.0 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 353 ms"
+  },
+  "secs": 42
+ },
+ {
+  "sdk": "1.44.0",
+  "py": "3.14",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.44.0 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 357 ms"
+  },
+  "secs": 43
+ },
+ {
+  "sdk": "1.45.0",
+  "py": "3.10",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.45.0 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 483 ms"
+  },
+  "secs": 49
+ },
+ {
+  "sdk": "1.45.1",
+  "py": "3.11",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.45.1 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 484 ms"
+  },
+  "secs": 47
+ },
+ {
+  "sdk": "1.45.2",
+  "py": "3.12",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.45.2 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 516 ms"
+  },
+  "secs": 49
+ },
+ {
+  "sdk": "1.45.3",
+  "py": "3.13",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89740 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.45.3 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 358 ms"
+  },
+  "secs": 43
+ },
+ {
+  "sdk": "1.46.0",
+  "py": "3.10",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89742 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.46.0 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 611 ms"
+  },
+  "secs": 53
+ },
+ {
+  "sdk": "1.46.0",
+  "py": "3.11",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89742 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.46.0 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 557 ms"
+  },
+  "secs": 48
+ },
+ {
+  "sdk": "1.46.0",
+  "py": "3.12",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89742 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.46.0 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 549 ms"
+  },
+  "secs": 48
+ },
+ {
+  "sdk": "1.46.0",
+  "py": "3.13",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89742 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.46.0 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 406 ms"
+  },
+  "secs": 43
+ },
+ {
+  "sdk": "1.46.0",
+  "py": "3.14",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89742 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.46.0 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 458 ms"
+  },
+  "secs": 45
+ },
+ {
+  "sdk": "1.46.1",
+  "py": "3.10",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89742 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.46.1 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 573 ms"
+  },
+  "secs": 56
+ },
+ {
+  "sdk": "1.46.1",
+  "py": "3.11",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89742 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.46.1 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 550 ms"
+  },
+  "secs": 47
+ },
+ {
+  "sdk": "1.46.1",
+  "py": "3.12",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89742 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.46.1 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 532 ms"
+  },
+  "secs": 46
+ },
+ {
+  "sdk": "1.46.1",
+  "py": "3.13",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89742 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.46.1 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 405 ms"
+  },
+  "secs": 44
+ },
+ {
+  "sdk": "1.46.1",
+  "py": "3.14",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89742 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.46.1 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 395 ms"
+  },
+  "secs": 45
+ },
+ {
+  "sdk": "1.46.2",
+  "py": "3.10",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89742 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.46.2 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 660 ms"
+  },
+  "secs": 52
+ },
+ {
+  "sdk": "1.46.2",
+  "py": "3.11",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89742 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.46.2 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 521 ms"
+  },
+  "secs": 45
+ },
+ {
+  "sdk": "1.46.2",
+  "py": "3.12",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89742 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.46.2 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 554 ms"
+  },
+  "secs": 47
+ },
+ {
+  "sdk": "1.46.2",
+  "py": "3.13",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89742 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.46.2 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 392 ms"
+  },
+  "secs": 43
+ },
+ {
+  "sdk": "1.46.2",
+  "py": "3.14",
+  "result": "pass",
+  "detail": {
+   "differential": "OK | 20 sections | turbo: turbo_spans=89742 encoders={'spans': 'fast', 'logs': 'fast'}",
+   "edge": "OK | 27/27 edge cases",
+   "fallback": "OK | declined: opentelemetry-sdk 1.46.2 is not on the tested list",
+   "selfcheck": "OK | 16/16 planted faults noticed, check took 402 ms"
+  },
+  "secs": 39
+ }
+]

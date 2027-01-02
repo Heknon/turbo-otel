@@ -1,0 +1,18 @@
+# Managed by project-kit (kit sync). docs: https://github.com/Heknon/project-kit/blob/main/docs/contract.md
+name: Preview
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed, labeled]
+    paths: ["site/**", "!site/**/*.md"]
+
+jobs:
+  preview:
+    # A called workflow can't have more than its caller, and a repository's default is read-only.
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: Heknon/project-kit/.github/workflows/preview.yml@f739fcfafaa529004a71ebd3ffeb51d4550bb890 # f739fcf
+    with:
+      directory: site
+    secrets: inherit

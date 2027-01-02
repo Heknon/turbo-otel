@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "turbo-otel"
+dynamic = ["version"]
+description = "Makes OpenTelemetry Python tracing use about a tenth of the CPU, in pure Python, and falls back to stock when unsure"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ori Harel" }]
+requires-python = ">=3.8"
+keywords = ["opentelemetry", "otel", "tracing", "performance", "observability", "otlp"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Topic :: System :: Monitoring",
+  "Typing :: Typed",
+]
+# The upper bound is one minor above the newest release in _tested.py; tests/update_tested.py keeps the two in step.
+dependencies = ["opentelemetry-api>=1.18,<1.48", "opentelemetry-sdk>=1.18,<1.48"]
+
+[project.urls]
+Homepage = "https://github.com/Heknon/turbo-otel"
+Issues = "https://github.com/Heknon/turbo-otel/issues"
+Changelog = "https://github.com/Heknon/turbo-otel/blob/master/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "opentelemetry-exporter-otlp-proto-http", "opentelemetry-exporter-otlp-proto-grpc", "opentelemetry-instrumentation-logging"]
+
+[tool.hatch.version]
+path = "src/turbo_otel/__init__.py"
+[tool.hatch.build.targets.wheel]
+packages = ["src/turbo_otel"]
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/CHANGELOG.md", "/LICENSE"]
+exclude = ["/tests/matrix-result.json", "/tests/e2e/.work"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 220
+per-file-target-version = { "tests/e2e/*" = "py312" }
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82", "F811"]      # real mistakes only; the code is dense on purpose

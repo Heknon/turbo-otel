@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>turbo-otel: OpenTelemetry tracing for Python at a tenth of the CPU</title>
+<meta name="description" content="A pure-Python patch that cuts the CPU cost of OpenTelemetry tracing to about a tenth. Same spans, same API, and it falls back to stock when unsure.">
+<meta property="og:title" content="turbo-otel: OpenTelemetry tracing for Python at a tenth of the CPU">
+<meta property="og:description" content="Same spans, same API, no compiled code. Falls back to stock OpenTelemetry when unsure.">
+<meta name="theme-color" content="#d9480f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect x='1' y='1' width='24' height='24' rx='7' fill='white' stroke='%230b0d11' stroke-width='2'/%3E%3Crect x='7' y='8' width='12' height='4' rx='1.5' fill='%230b0d11' opacity='.28'/%3E%3Crect x='7' y='14.5' width='4.5' height='4' rx='1.5' fill='%23d9480f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #12100e);
+  --surface: light-dark(#faf9f8, #1a1714);
+  --surface-2: light-dark(#f3f1ef, #26211d);
+  --elevated: light-dark(#ffffff, #171411);
+  --ink: light-dark(#0c1014, #f5f1ed);
+  --ink-2: light-dark(#3b434d, #d3cac2);
+  --soft: light-dark(#5c6570, #a89d94);
+  --line: light-dark(#e6e2df, #2f2924);
+  --line-strong: light-dark(#d2ccc7, #463d36);
+
+  /* Semantic accents */
+  --accent: light-dark(#d9480f, #ff9259);
+  --accent-ink: light-dark(#a63a0a, #ffb088);
+  --accent-tint: light-dark(#fff1ea, #35190c);
+
+  --main: light-dark(#2a52d4, #84a4ff);
+  --main-ink: light-dark(#1e3fa8, #a9c0ff);
+  --main-tint: light-dark(#eef3ff, #121f3d);
+
+  --amber: light-dark(#b45309, #f5b44c);
+  --amber-tint: light-dark(#fef6e7, #2c200d);
+
+  --red: light-dark(#c83232, #ff7b7b);
+  --red-tint: light-dark(#fdf0f0, #2f1416);
+
+  /* Syntax */
+  --code: light-dark(#1d232a, #e9e2db);
+  --kw: light-dark(#b4235a, #ff8db8);
+  --str: light-dark(#8a5000, #f5c66e);
+  --fn: light-dark(#1f54b8, #89b4ff);
+  --com: light-dark(#7c8590, #8d8279);
+
+  --shadow-sm: light-dark(0 1px 2px rgba(12, 16, 20, .05), 0 1px 2px rgba(0, 0, 0, .35));
+  --shadow-md: light-dark(0 12px 32px -16px rgba(12, 16, 20, .18), 0 14px 36px -16px rgba(0, 0, 0, .55));
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+*,*::before,*::after { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 28px; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+a { color: inherit; }
+code,pre { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+
+p code,li code,td code {
+  font-size: 0.875em;
+  background: var(--surface-2);
+  padding: 0.14em 0.42em;
+  border-radius: 5px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+h1,h2,h3,h4 {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  text-wrap: balance;
+  margin: 0;
+}
+
+h1 { font-size: clamp(34px, 4.3vw, 50px); font-weight: 700; letter-spacing: -0.03em; }
+h2 { font-size: clamp(25px, 2.8vw, 33px); margin-bottom: 12px; }
+h3 { font-size: 18px; letter-spacing: -0.015em; margin-bottom: 8px; }
+h4 { font-size: 15px; letter-spacing: -0.01em; margin-bottom: 6px; }
+
+p { margin: 0 0 14px; color: var(--ink-2); }
+p:last-child { margin-bottom: 0; }
+strong,b { color: var(--ink); font-weight: 600; }
+
+.shell {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+aside {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.aside-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 19px "Space Grotesk", sans-serif;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand svg { flex: none; }
+
+.theme-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--soft);
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+.theme-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+.nav-group {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--soft);
+  padding: 12px 10px 4px;
+}
+.nav-group:first-child { padding-top: 2px; }
+
+nav a {
+  text-decoration: none;
+  color: var(--soft);
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 450;
+  transition: color .15s, background .15s;
+}
+nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+nav a.on { color: var(--accent-ink); background: var(--accent-tint); font-weight: 600; }
+
+.side-foot {
+  margin-top: auto;
+  padding: 12px 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.side-links {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.side-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.side-links a:hover { color: var(--accent-ink); }
+
+.meta-note { font-size: 12.5px; line-height: 1.45; color: var(--soft); }
+
+main {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 max(4vw, 20px);
+}
+
+section {
+  padding: clamp(44px, 6vw, 76px) 0;
+  border-bottom: 1px solid var(--line);
+}
+section:last-of-type { border-bottom: 0; }
+
+.lead {
+  color: var(--soft);
+  font-size: 17.5px;
+  line-height: 1.6;
+  max-width: 64ch;
+  margin-bottom: 24px;
+}
+
+.btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.btn.primary:hover { opacity: 0.9; border-color: var(--ink); }
+
+.btn:focus-visible,nav a:focus-visible,.copy:focus-visible,.tab-btn:focus-visible,.theme-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: center;
+  padding-top: clamp(40px, 6vw, 76px);
+}
+
+.hero-kicker {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent-ink);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero .lead { margin: 16px 0 26px; }
+
+.demo-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.demo-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.tab-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--soft);
+  font: 500 13.5px "Inter", sans-serif;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn[aria-selected="true"] {
+  background: var(--elevated);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.demo-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.k { color: var(--kw); }
+.f { color: var(--fn); }
+.c { color: var(--com); }
+
+.demo-caption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--soft);
+  padding: 2px 2px 0;
+}
+.demo-caption strong { color: var(--ink); }
+
+.block {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 14px 0 20px;
+  overflow: hidden;
+}
+.block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.block pre {
+  margin: 0;
+  padding: 15px 18px;
+  padding-right: 76px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--code);
+  overflow-x: auto;
+}
+.copy {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font: 500 12px "Inter", sans-serif;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--soft);
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+.block.has-head .copy { top: 5px; }
+.copy:hover { color: var(--ink); border-color: var(--accent); }
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  counter-reset: s;
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.steps li:first-child { border-top: 0; padding-top: 4px; }
+.steps li::before {
+  counter-increment: s;
+  content: counter(s);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent-tint);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  font: 600 14px "Space Grotesk", sans-serif;
+  margin-top: 2px;
+}
+.steps h3 { font-size: 16.5px; margin-bottom: 4px; }
+.steps p { margin: 0; font-size: 15px; color: var(--soft); }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  background: var(--bg);
+}
+.card.tinted { background: var(--surface); }
+.card p { font-size: 15px; color: var(--soft); }
+.card ul { margin: 10px 0 0; padding-left: 18px; color: var(--soft); font-size: 14.5px; }
+.card li { margin-bottom: 6px; }
+
+.scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 18px 0;
+  background: var(--bg);
+}
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th,td {
+  text-align: left;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th {
+  font-weight: 600;
+  background: var(--surface);
+  font-size: 13.5px;
+  color: var(--ink);
+}
+tr:last-child td { border-bottom: 0; }
+td { color: var(--ink-2); }
+
+.verdict {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.note { font-size: 14px; color: var(--soft); margin-top: 10px; }
+
+.limit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.limit-item {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: var(--surface);
+}
+.limit-item h4 { font-size: 15.5px; margin-bottom: 6px; color: var(--ink); }
+.limit-item p { font-size: 14.5px; color: var(--soft); margin: 0; }
+
+.cta {
+  background: var(--accent-tint);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
+  border-radius: 16px;
+  padding: clamp(28px, 4.5vw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  margin: clamp(36px, 5vw, 60px) 0 16px;
+}
+.cta p { color: var(--ink-2); margin: 8px 0 0; max-width: 54ch; }
+.cta-cmd {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 9px 12px 9px 15px;
+  font-size: 13.5px;
+  margin-top: 16px;
+}
+.cta-cmd button {
+  position: static;
+  margin-left: 4px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0 44px;
+  font-size: 14px;
+  color: var(--soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+}
+footer a { text-decoration: none; }
+footer a:hover { color: var(--ink); }
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .demo-card { max-width: 680px; }
+}
+
+@media (max-width: 880px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  aside {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .aside-top { padding: 0; gap: 10px; flex: none; }
+  .nav-group { display: none; }
+  nav {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 4px;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a { flex: none; padding: 6px 10px; font-size: 13.5px; }
+  .side-foot { display: none; }
+  html { scroll-padding-top: 70px; }
+}
+
+@media (max-width: 680px) {
+ .grid-2,.limit-grid,.cta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .brand span { display: none; }
+  table { font-size: 13.5px; }
+  th,td { padding: 9px 11px; }
+}
+
+/* CPU panel */
+.demo-tabs { overflow-x: auto; scrollbar-width: none; }
+.tab-btn { white-space: nowrap; }
+.bars { background: var(--elevated); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 14px; }
+.bar-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; font-weight: 500; margin-bottom: 6px; }
+.bar-head b { font-variant-numeric: tabular-nums; }
+.track { height: 22px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.fill { height: 100%; border-radius: 6px; transition: width .35s ease; }
+.fill.stock { background: color-mix(in srgb, var(--soft) 55%, transparent); }
+.fill.turbo { background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+.calc { background: color-mix(in srgb, var(--accent-tint) 55%, var(--elevated)); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.calc label { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 500; }
+.calc input { width: 100%; height: 28px; margin: 4px 0 6px; accent-color: var(--accent); }
+.calc output { font-variant-numeric: tabular-nums; }
+.calc p { font-size: 14px; margin: 0; }
+.calc p b { font-size: 20px; font-family: "Space Grotesk", sans-serif; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.calc input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+@media (max-width: 680px) { .hero .lead { font-size: 16.5px; } .block pre { font-size: 12.8px; } }
+.verdict { margin-right: 6px; }
+.v-on { background: var(--accent-tint); color: var(--accent-ink); }
+.v-check { background: var(--main-tint); color: var(--main-ink); }
+.v-off { background: var(--surface-2); color: var(--ink-2); }
+#tested h3 { margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="aside-top">
+    <a class="brand" href="#overview" aria-label="turbo-otel home">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="7" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="7" y="8" width="12" height="4" rx="1.5" fill="currentColor" opacity=".28"/>
+        <rect x="7" y="14.5" width="4.5" height="4" rx="1.5" fill="var(--accent)"/>
+      </svg>
+      <span>turbo-otel</span>
+    </a>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+      <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"></svg>
+    </button>
+  </div>
+
+  <nav id="nav" aria-label="Documentation sections">
+    <div class="nav-group">Start</div>
+    <a href="#overview">Overview</a>
+    <a href="#quick-start">Quick start</a>
+    <div class="nav-group">Details</div>
+    <a href="#how-it-works">How it works</a>
+    <a href="#fallback">Falling back to stock</a>
+    <a href="#tested">How it is tested</a>
+    <div class="nav-group">Reference</div>
+    <a href="#differences">Differences and limits</a>
+    <a href="#settings">Settings</a>
+  </nav>
+
+  <div class="side-foot">
+    <div class="side-links">
+      <a href="https://github.com/Heknon/turbo-otel">GitHub</a>
+      <a href="https://pypi.org/project/turbo-otel/">PyPI</a>
+    </div>
+    <div class="meta-note">v1.0.0 · Python 3.8–3.14, Linux<br>OpenTelemetry SDK 1.18–1.47</div>
+  </div>
+</aside>
+
+<main>
+<section id="overview" class="hero">
+  <div>
+    <div class="hero-kicker">Faster OpenTelemetry for Python</div>
+    <h1>Keep every span. Spend a tenth of the CPU.</h1>
+    <p class="lead">OpenTelemetry's Python SDK does a lot of work for each span. turbo-otel replaces the slow parts while your program runs. You keep the same API, the same exporters and the same spans, with no compiled code.</p>
+    <div class="btns">
+      <a class="btn primary" href="#quick-start">Quick start</a>
+      <a class="btn" href="#how-it-works">How it works</a>
+    </div>
+  </div>
+
+  <div class="demo-card" aria-label="CPU per span, stock OpenTelemetry against turbo-otel">
+    <div class="demo-tabs" role="tablist" aria-label="What is measured">
+      <button class="tab-btn" role="tab" id="tab-http" aria-selected="true" aria-controls="demo-panel" data-k="http">HTTP</button>
+      <button class="tab-btn" role="tab" id="tab-grpc" aria-selected="false" aria-controls="demo-panel" data-k="grpc">gRPC</button>
+      <button class="tab-btn" role="tab" id="tab-hook" aria-selected="false" aria-controls="demo-panel" data-k="hook">Processor</button>
+      <button class="tab-btn" role="tab" id="tab-logs" aria-selected="false" aria-controls="demo-panel" data-k="logs">Logs</button>
+    </div>
+    <div class="demo-body" id="demo-panel" role="tabpanel" aria-labelledby="tab-http">
+      <div class="bars">
+        <div><div class="bar-head"><span>Stock OpenTelemetry</span><b id="v-stock"></b></div><div class="track"><div class="fill stock" id="b-stock"></div></div></div>
+        <div><div class="bar-head"><span>turbo-otel</span><b id="v-turbo"></b></div><div class="track"><div class="fill turbo" id="b-turbo"></div></div></div>
+      </div>
+      <div class="calc">
+        <label for="share"><span>OpenTelemetry's share of your CPU today</span><output id="share-v" for="share"></output></label>
+        <input type="range" id="share" min="1" max="50" value="15">
+        <p>With turbo-otel: <b id="after"></b></p>
+      </div>
+      <div class="demo-caption" id="caption"></div>
+    </div>
+  </div>
+</section>
+
+<section id="quick-start">
+  <h2>Quick start</h2>
+  <p class="lead">Install it next to your existing OpenTelemetry packages and call <code>install()</code> once, before you set up tracing.</p>
+
+  <div class="block has-head">
+    <div class="block-head"><span>Terminal</span></div>
+    <button class="copy" type="button">Copy</button>
+<pre>pip install turbo-otel</pre>
+  </div>
+
+  <div class="block has-head">
+    <div class="block-head"><span>main.py</span></div>
+    <button class="copy" type="button">Copy</button>
+<pre><span class="k">import</span> turbo_otel
+turbo_otel.<span class="f">install</span>()      <span class="c"># once per process, before the tracer provider</span>
+
+<span class="c"># the rest of your OpenTelemetry setup stays as it is</span></pre>
+  </div>
+
+  <p>Then check that it is on. If it isn't, <code>reason</code> says why, and your traces are still coming from stock OpenTelemetry.</p>
+
+  <div class="block has-head">
+    <div class="block-head"><span>Python</span></div>
+    <button class="copy" type="button">Copy</button>
+<pre><span class="f">print</span>(turbo_otel.<span class="f">status</span>())
+<span class="c"># {'active': True, 'reason': 'active', 'sdk': '1.46.2', ...}</span></pre>
+  </div>
+
+  <div class="grid-2">
+    <div class="card tinted">
+      <h3>With <code>opentelemetry-instrument</code></h3>
+      <p>The exporter is already set up when your code starts, so set <code>OTEL_BSP_MAX_QUEUE_SIZE=16384</code> in the environment too. Otherwise a burst can overflow the default queue of 2,048 spans.</p>
+    </div>
+    <div class="card tinted">
+      <h3>With <code>uvicorn --workers</code></h3>
+      <p>Workers exit without sending the spans still in the queue, with or without turbo-otel. Call <code>provider.shutdown()</code> in your lifespan handler.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <h2>How it works</h2>
+  <p class="lead">Exporting traces should mostly be waiting for the network. In the stock SDK, most of the cost is Python code that runs for every span.</p>
+  <ol class="steps">
+    <li><div><h3>Spans build only what you use</h3><p>A stock span creates its context, event list, link list and lock every time. turbo-otel creates each one the first time something reads it, and most spans never need them.</p></div></li>
+    <li><div><h3>Encoding skips the intermediate objects</h3><p>Stock turns each span into protobuf objects, then into bytes. turbo-otel writes the bytes directly, and generates a small encoder for each set of attribute names you use often.</p></div></li>
+    <li><div><h3>Sending reuses the prepared request</h3><p>The <code>requests</code> library works out proxies, cookies and headers again on every call. turbo-otel keeps that answer for up to a minute. Proxies, custom sessions and redirects still go through <code>requests</code>.</p></div></li>
+  </ol>
+</section>
+
+<section id="fallback">
+  <h2>When unsure, you get stock OpenTelemetry</h2>
+  <p class="lead"><code>install()</code> never raises. If anything looks unfamiliar it changes nothing, logs one warning, and tracing carries on as before.</p>
+
+  <div class="scroll"><table>
+    <thead><tr><th>OpenTelemetry SDK</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td>1.18.0 to 1.46.2</td><td><span class="verdict v-on">on</span> Every release in this range passed the full test suite.</td></tr>
+      <tr><td>Newer 1.46.x and 1.47.x</td><td><span class="verdict v-check">checked first</span> Runs a set of difficult spans on stock and on turbo-otel at startup, and turns on only if they match. Takes about half a second.</td></tr>
+      <tr><td>1.48 and later, before 1.18</td><td><span class="verdict v-off">not installed</span> pip reports a version conflict.</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>In every process, the first spans sent are also encoded by the stock encoder. If the bytes differ, that process uses the stock encoder from then on. To turn everything off, set <code>TURBO_OTEL=off</code> and restart.</p>
+</section>
+
+<section id="tested">
+  <h2>How it is tested</h2>
+  <p class="lead">Each test runs the same program on stock and on turbo-otel, then compares what arrives at a real OpenTelemetry Collector.</p>
+
+  <div class="scroll"><table>
+    <thead><tr><th>Workload</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>FastAPI on uvicorn and gunicorn, Flask on gunicorn, Celery, gevent</td><td>Same span trees</td></tr>
+      <tr><td>Threads, asyncio, fork, spawn and forkserver processes</td><td>Same span trees</td></tr>
+      <tr><td>Collector restarted, killed or frozen while spans are sent</td><td>24,000 of 24,000 spans arrived</td></tr>
+      <tr><td>50 million spans over 15 minutes</td><td>Memory stayed at 62 MB</td></tr>
+      <tr><td>Python 3.8 to 3.14 against each SDK release since 1.18</td><td>89 combinations, no failures</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Spans lost at a steady rate, default settings</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Spans per second</th><th>Stock</th><th>turbo-otel</th></tr></thead>
+    <tbody>
+      <tr><td>30,000</td><td>None, using 129% of a core</td><td>None, using 16% of a core</td></tr>
+      <tr><td>50,000</td><td>17%</td><td>None</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The scripts are in <a href="https://github.com/Heknon/turbo-otel/tree/master/tests">tests/</a>. Run <code>tests/bench.py</code> to measure your own machine.</p>
+</section>
+
+<section id="differences">
+  <h2>Differences and limits</h2>
+  <p class="lead">What you may notice after switching.</p>
+  <div class="limit-grid">
+    <div class="limit-item"><h4>A larger queue</h4><p>Up to 16,384 finished spans can wait to be sent, against 2,048 in stock. A full queue takes about 10 MB. Set <code>OTEL_BSP_MAX_QUEUE_SIZE</code> to choose your own.</p></div>
+    <div class="limit-item"><h4>Patches to <code>Span.end</code></h4><p>Code that replaces SDK methods after <code>install()</code> is not called for turbo-otel's spans. <code>status()["bypassed"]</code> lists any it finds.</p></div>
+    <div class="limit-item"><h4>ddtrace in the same process</h4><p>ddtrace replaces OpenTelemetry's context. If it loads first, turbo-otel stays off.</p></div>
+    <div class="limit-item"><h4>Some spans gain less</h4><p>Custom samplers and spans with links run at stock speed. Spans with events, exceptions or a status are encoded at stock speed. Metrics are not changed.</p></div>
+    <div class="limit-item"><h4>Linux and CPython</h4><p>macOS and Windows have not been tested. PyPy and free-threaded Python stay on stock.</p></div>
+    <div class="limit-item"><h4>A span that can't be encoded</h4><p>Stock loses the whole batch it was in. turbo-otel drops that one span and logs it.</p></div>
+  </div>
+</section>
+
+<section id="settings">
+  <h2>Settings</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Environment variable</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>TURBO_OTEL=off</code></td><td>Turns turbo-otel off.</td></tr>
+      <tr><td><code>TURBO_OTEL_ONLY_TESTED=1</code></td><td>Stays on stock for any SDK release that hasn't been through the full test suite.</td></tr>
+      <tr><td><code>TURBO_OTEL_TUNE=1</code></td><td>Sends at least 2,048 spans per request. Leave it off if your collector limits request size; gRPC collectors default to 4 MiB.</td></tr>
+      <tr><td><code>TURBO_OTEL_SEND=off</code></td><td>Always sends through <code>requests</code>.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="cta">
+    <div>
+      <h2>Measure it on your own job.</h2>
+      <p>Run the same work with <code>TURBO_OTEL=off</code> and then without it, and compare total CPU time.</p>
+      <div class="cta-cmd"><code>pip install turbo-otel</code><button class="copy" type="button" data-copy="pip install turbo-otel">Copy</button></div>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/Heknon/turbo-otel">View on GitHub</a>
+      <a class="btn" href="https://pypi.org/project/turbo-otel/">PyPI</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span><strong>turbo-otel</strong> · MIT license · Not affiliated with the OpenTelemetry project</span>
+  <a href="https://github.com/Heknon/turbo-otel/issues">Issues</a>
+  <a href="https://github.com/Heknon/turbo-otel/blob/master/CHANGELOG.md">Changelog</a>
+</footer>
+</main>
+</div>
+
+<script>
+{
+  /* CPU panel: tests/bench.py, SDK 1.46.2, Python 3.12, microseconds per span */
+  const data = {
+    http: [119.2, 12.4, "One span with a few attributes, sent over OTLP/HTTP."],
+    grpc: [119.5, 14.4, "One span with a few attributes, sent over OTLP/gRPC."],
+    hook: [130.0, 23.0, "The same span with your own span processor in front of the exporter."],
+    logs: [67.5, 43.5, "One log record. Only its encoding is faster, so the gain is smaller."],
+  };
+  const $ = id => document.getElementById(id);
+  const share = $("share");
+  let key = "http";
+  const render = () => {
+    const [stock, turbo, caption] = data[key], ratio = turbo / stock, s = +share.value;
+    $("v-stock").textContent = Math.round(stock) + " µs";
+    $("v-turbo").textContent = Math.round(turbo) + " µs";
+    $("b-stock").style.width = (stock / 130) * 100 + "%";
+    $("b-turbo").style.width = (turbo / 130) * 100 + "%";
+    $("share-v").textContent = s + "%";
+    $("after").textContent = ((100 * s * ratio) / (100 - s + s * ratio)).toFixed(1) + "%";
+    $("caption").textContent = "CPU per item. " + caption + " Compare the ratio; the times depend on the machine.";
+    for (const b of document.querySelectorAll(".tab-btn")) b.setAttribute("aria-selected", String(b.dataset.k === key));
+    $("demo-panel").setAttribute("aria-labelledby", "tab-" + key);
+  };
+  for (const b of document.querySelectorAll(".tab-btn")) b.addEventListener("click", () => { key = b.dataset.k; render(); });
+  share.addEventListener("input", render);
+  render();
+
+  /* Copy buttons */
+  for (const b of document.querySelectorAll(".copy")) {
+    b.addEventListener("click", async () => {
+      const text = b.dataset.copy || b.parentElement.querySelector("pre").textContent;
+      try {
+        await navigator.clipboard.writeText(text.trim());
+        b.textContent = "Copied";
+      } catch {
+        b.textContent = "Select & copy";
+      }
+      setTimeout(() => { b.textContent = "Copy"; }, 1600);
+    });
+  }
+
+  /* Theme toggle (respects system default, persists manual choice) */
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById("theme-toggle");
+  const icon = document.getElementById("theme-icon");
+  const sunPath = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+  const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>';
+
+  const getEffectiveTheme = () => {
+    const saved = root.getAttribute("data-theme");
+    if (saved === "light" || saved === "dark") return saved;
+    return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  };
+
+  const syncThemeIcon = () => {
+    const dark = getEffectiveTheme() === "dark";
+    icon.innerHTML = dark ? sunPath : moonPath;
+    toggleBtn.title = dark ? "Switch to light theme" : "Switch to dark theme";
+  };
+
+  try {
+    const stored = localStorage.getItem("turbo-otel-theme");
+    if (stored === "light" || stored === "dark") root.setAttribute("data-theme", stored);
+  } catch {}
+  syncThemeIcon();
+
+  toggleBtn.addEventListener("click", () => {
+    const next = getEffectiveTheme() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("turbo-otel-theme", next); } catch {}
+    syncThemeIcon();
+  });
+
+  /* Active section scroll-spy */
+  const nav = document.getElementById("nav");
+  const links = [...nav.querySelectorAll("a")];
+  let current = null;
+  const mark = id => {
+    if (id === current) return;
+    current = id;
+    for (const a of links) {
+      const on = a.getAttribute("href") === "#" + id;
+      a.classList.toggle("on", on);
+      if (on && nav.scrollWidth > nav.clientWidth) {
+        const offset = a.getBoundingClientRect().left - nav.getBoundingClientRect().left;
+        nav.scrollTo({ left: nav.scrollLeft + offset - (nav.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+      }
+    }
+  };
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) mark(e.target.id);
+  }, { rootMargin: "-25% 0px -65% 0px" });
+  for (const a of links) {
+    const s = document.querySelector(a.getAttribute("href"));
+    if (s) io.observe(s);
+  }
+  mark((location.hash || "#overview").slice(1));
+}
+</script>
+</body>
+</html>

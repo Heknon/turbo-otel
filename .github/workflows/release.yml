@@ -1,0 +1,56 @@
+name: Release
+# Tag vX.Y.Z -> full CI -> build -> PyPI -> GitHub release. Run by hand to rehearse on TestPyPI.
+on:
+  push: { tags: ["v*"] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - name: The tag must match the version and the changelog, and be on master
+        if: github.event_name == 'push'
+        run: |
+          V=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' src/turbo_otel/__init__.py)
+          [ "v$V" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME, but __version__ is $V"; exit 1; }
+          grep -q "^## $V" CHANGELOG.md || { echo "CHANGELOG.md has no section for $V"; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/master || { echo "the tagged commit is not on master"; exit 1; }
+  testpypi:
+    if: github.event_name == 'workflow_dispatch'
+    needs: [ci, check]
+    runs-on: ubuntu-latest
+    environment: testpypi
+    permissions: { id-token: write }
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with: { name: dist, path: dist/ }
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
+        with: { repository-url: "https://test.pypi.org/legacy/" }
+  pypi:
+    if: github.event_name == 'push'
+    needs: [ci, check]
+    runs-on: ubuntu-latest
+    environment: { name: pypi, url: "https://pypi.org/project/turbo-otel/" }
+    permissions: { id-token: write }          # trusted publishing: no token is stored anywhere
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with: { name: dist, path: dist/ }
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
+  github-release:
+    needs: pypi
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with: { name: dist, path: dist/ }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '/^## /{p = ($2 == v)} p && !/^## /' CHANGELOG.md > notes.md
+          case "$GITHUB_REF_NAME" in *rc*|*a*|*b*) PRE=--prerelease ;; *) PRE= ;; esac
+          gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes-file notes.md $PRE

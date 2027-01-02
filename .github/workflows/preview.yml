@@ -4,7 +4,7 @@ name: Preview
 on:
   pull_request:
     types: [opened, synchronize, reopened, closed, labeled]
-    paths: ["site/**", "!site/**/*.md"]
+    paths-ignore: ["**/*.md", "docs/**"]
 
 jobs:
   preview:
@@ -13,6 +13,4 @@ jobs:
       contents: read
       pull-requests: write
     uses: Heknon/project-kit/.github/workflows/preview.yml@f739fcfafaa529004a71ebd3ffeb51d4550bb890 # f739fcf
-    with:
-      directory: site
     secrets: inherit

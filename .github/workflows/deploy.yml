@@ -5,7 +5,7 @@ name: Deploy
 on:
   push:
     branches: [dev, master]
-    paths: ["site/**", "!site/**/*.md"]
+    paths-ignore: ["**/*.md", "docs/**"]
   workflow_dispatch:
 
 jobs:
@@ -16,5 +16,4 @@ jobs:
     uses: Heknon/project-kit/.github/workflows/deploy.yml@f739fcfafaa529004a71ebd3ffeb51d4550bb890 # f739fcf
     with:
       production-branch: master
-      directory: site
     secrets: inherit
